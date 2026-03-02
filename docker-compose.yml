@@ -1,0 +1,12 @@
+services:
+  algorithm:
+    build: .
+    container_name: script_dispatch_engine
+    volumes:
+      - .:/app # Bind mount for real-time development on your Mac
+    environment:
+      - PYTHONUNBUFFERED=1 # Essential for seeing logs in real-time
+      - DISPATCH_MODE=production
+      - LOG_LEVEL=INFO
+    # Restart policy: if the script crashes, Docker brings it back
+    restart: on-failure
